@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المشاريع الخيرية والأوقاف | حتى لا تعلم شمالك ما تنفق يمينك</title>
+<meta name="description" content="دليل عربي للمشاريع الخيرية والأوقاف في السعودية: روابط تبرع مصنفة حسب المجال، مع حالة التحقق من ترخيص قناة التبرع الإلكتروني ورابط التحقق في سجل المركز الوطني لتنمية القطاع غير الربحي.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#064e3b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="المشاريع الخيرية والأوقاف">
+<meta property="og:description" content="حتى لا تعلم شمالك ما تنفق يمينك — دليل روابط التبرع المصنفة والموثقة التراخيص.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="المشاريع الخيرية والأوقاف">
+<meta name="twitter:description" content="حتى لا تعلم شمالك ما تنفق يمينك — دليل روابط التبرع المصنفة والموثقة التراخيص.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"المشاريع الخيرية والأوقاف","inLanguage":"ar","description":"دليل روابط المشاريع الخيرية والأوقاف المصنفة مع حالة التحقق من تراخيص قنوات التبرع الإلكتروني."}
+</script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-pattern" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-badge">دليل التبرع الموثّق</div>
+    <h1>المشاريع الخيرية والأوقاف</h1>
+    <p class="slogan">﴿حتى لا تعلم شمالك ما تنفق يمينك﴾</p>
+    <p class="hero-sub">روابط مشاريع خيرية وأوقاف مصنفة حسب المجال، جرى التحقق من ترخيص قناة التبرع الإلكتروني لكل بطاقة موثّقة في سجل المركز الوطني لتنمية القطاع غير الربحي.</p>
+    <div class="stats" id="stats" aria-live="polite">
+      <div class="stat"><strong id="stat-total">…</strong><span>بطاقة</span></div>
+      <div class="stat"><strong id="stat-verified">…</strong><span>موثّقة</span></div>
+      <div class="stat"><strong id="stat-pending">…</strong><span>بانتظار التحقق</span></div>
+      <div class="stat"><strong id="stat-cats">…</strong><span>تصنيفًا</span></div>
+    </div>
+    <p class="updated">آخر تحديث للبيانات: <time id="last-updated">—</time></p>
+  </div>
+</header>
+
+<main class="container">
+  <section class="notice" role="note">
+    <strong>تنبيه مهم:</strong>
+    هذا الدليل يجمع الروابط ويرشد إليها فقط، والتبرع يتم في موقع الجهة الخيرية مباشرة ولا يمر عبر هذا الموقع.
+    قبل التبرع، تحقق بنفسك من سريان ترخيص قناة التبرع عبر زر «التحقق من الترخيص» في البطاقة، خاصة إذا ظهر تنبيه بقرب انتهاء الترخيص.
+    البطاقات «بانتظار التحقق» لم يُؤكَّد تجديد ترخيصها بعد، فتأنَّ قبل التبرع عبرها.
+  </section>
+
+  <section class="controls" aria-label="البحث والتصفية">
+    <div class="search-row">
+      <label class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="ابحث بالاسم أو الجهة أو الوصف…" autocomplete="off" aria-label="بحث فوري">
+        <button id="clear-search" type="button" hidden aria-label="مسح البحث">✕</button>
+      </label>
+      <label class="sort-box">
+        <span>الترتيب</span>
+        <select id="sort" aria-label="ترتيب النتائج">
+          <option value="newest">الأحدث</option>
+          <option value="alpha">الأبجدي</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="chips" id="category-chips" role="group" aria-label="تصنيفات المشاريع"></div>
+
+    <div class="filter-row">
+      <div class="segmented" id="status-filter" role="group" aria-label="حالة التحقق">
+        <button type="button" data-status="all" class="active">الكل</button>
+        <button type="button" data-status="verified">موثّق</button>
+        <button type="button" data-status="pending">بانتظار التحقق</button>
+      </div>
+      <button type="button" id="fav-filter" class="fav-toggle" aria-pressed="false">★ المفضلة <span id="fav-count" class="count-pill">0</span></button>
+    </div>
+  </section>
+
+  <p class="results-line" id="results-line" aria-live="polite">جارٍ تحميل البيانات…</p>
+
+  <section class="grid" id="grid" aria-label="بطاقات المشاريع"></section>
+
+  <div class="empty" id="empty" hidden>
+    <p>لا توجد نتائج مطابقة.</p>
+    <button type="button" id="reset-filters">إعادة تعيين البحث والفلاتر</button>
+  </div>
+
+  <div class="load-more-wrap">
+    <button type="button" id="load-more" hidden>عرض المزيد</button>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p class="foot-title">المشاريع الخيرية والأوقاف</p>
+    <p>دليل إرشادي لا يستقبل التبرعات؛ كل تبرع يتم في موقع الجهة مباشرة. تحقق دائمًا من سريان ترخيص قناة التبرع في سجل المركز الوطني لتنمية القطاع غير الربحي قبل التبرع.</p>
+    <p class="foot-updated">آخر تحديث للبيانات: <span id="last-updated-foot">—</span></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<noscript><p style="text-align:center;padding:2rem">يحتاج هذا الدليل إلى تفعيل JavaScript لعرض البطاقات والبحث فيها.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
